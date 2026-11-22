@@ -1,6 +1,6 @@
 ---
 name: wp-acf-to-blocks
-description: Use for WordPress legacy theme migration from ACF (Advanced Custom Fields) to Gutenberg. Map fields to native blocks, block.json and theme.json while preserving existing post meta.
+description: Migrate WordPress legacy themes from ACF / ACF Pro (fields, repeaters, Flexible Content) to native Gutenberg blocks, Block Bindings, block.json v3, and theme.json v3 while preserving existing post meta.
 ---
 
 # Migrate an ACF theme to native blocks
@@ -39,3 +39,10 @@ For FSE, place shared markup in the appropriate template or part, preserve `core
 Generate a read-through fallback or an explicit dry-run/apply WP-CLI script using [the safe migration guide](references/safe-data-migration.md). Preserve original values, indexed rows and underscore-prefixed references. Keep old templates available until the replacement is deployed and checked. Never write migration data on a front-end request.
 
 On staging, compare legacy and block output on a published page, an empty field, a zero value and nested data. Check the editor after save/reload, the Query Loop post context, permissions and protected pages. Test the declared ACF-off behavior. Compare the original meta rows before and after, repeat any batch migration, and rehearse rollback before switching the production template.
+
+## Prohibited anti-patterns
+
+- Deleting or overwriting existing ACF `post_meta` keys or hidden underscore-prefixed field-key references (`_field_name`) during migration.
+- Running database migrations or writing converted block content during front-end page requests.
+- Shipping unescaped PHP output or calling `get_field()` / `the_field()` / `have_rows()` without `function_exists()` guards.
+- Using `query_posts()` or unoptimized secondary queries without `no_found_rows => true` when pagination is not needed.
