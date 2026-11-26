@@ -15,7 +15,7 @@ From the repository root, run:
 node skills/wp-acf-to-blocks/scripts/scan-acf.mjs <theme-dir>
 ```
 
-Append `--json` for call sites and field counts. In an installed skill, resolve `scripts/scan-acf.mjs` relative to this file. Match selectors and line numbers to ACF field definitions in PHP, Local JSON or an export. Inspect dynamic selectors, wrappers, included template parts and explicit post IDs. Confirm the raw values and hidden field-key references on representative posts. Options, terms, users and existing ACF blocks can store data outside post meta.
+Append `--json` for call sites and field counts. `scan-acf.mjs` is a **heuristic token-based inventory aid** (it tokenizes PHP files and tracks `use function` imports without building a full AST or executing PHP). In an installed skill, resolve `scripts/scan-acf.mjs` relative to this file. Match selectors and line numbers to ACF field definitions in PHP, Local JSON or an export. Inspect dynamic selectors, wrappers, included template parts and explicit post IDs. Confirm the raw values and hidden field-key references on representative posts. Options, terms, users and existing ACF blocks can store data outside post meta.
 
 ## 2. Choose a strategy per component
 
