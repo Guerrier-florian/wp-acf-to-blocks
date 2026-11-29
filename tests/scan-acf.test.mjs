@@ -63,6 +63,37 @@ echo get_field('demo');
   assert.equal(result.callCount, 0);
 });
 
+test('negative fixture: unconditional namespace-level function get_field declared AFTER call shadows global ACF', () => {
+  const result = runScannerWithFixture('hoisted-local-fn.php', `<?php
+namespace App\\Local;
+
+echo get_field('demo');
+
+function get_field(string $name): string {
+    return $name;
+}
+`);
+  assert.equal(result.matched, 0);
+  assert.equal(result.callCount, 0);
+});
+
+test('positive fixture: class method named get_field in namespace does not shadow subsequent free get_field() call', () => {
+  const result = runScannerWithFixture('class-method-not-shadowing.php', `<?php
+namespace App\\Theme;
+
+class FieldWrapper {
+    public function get_field(string $name): string {
+        return $name;
+    }
+}
+
+echo get_field('title');
+`);
+  assert.equal(result.matched, 1);
+  assert.equal(result.callCount, 1);
+  assert.deepEqual(result.files[0].fields, { title: 1 });
+});
+
 test('positive fixture: explicit global \\get_field() inside namespaced file is still detected', () => {
   const result = runScannerWithFixture('mixed-global.php', `<?php
 namespace App\\Templates;
